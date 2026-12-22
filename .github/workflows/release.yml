@@ -1,0 +1,18 @@
+name: Release
+on:
+  push:
+    paths: [.github/workflows/release.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat parts/calc.part0 parts/calc.part1 parts/calc.part2 > Qaza-Namaz-Calculator.apk
+      - run: mv parts/Qaza-Master.apk .
+      - run: echo "b2deae1c9befa48d11676f36291a495721ca9ea3332a02b9328d69118f83a9f6  Qaza-Namaz-Calculator.apk" | sha256sum -c
+      - run: echo "c638665f3c38be6c7120e6dd4f4d68a211e52ac42b47a518d71d5c08b86d35c8  Qaza-Master.apk" | sha256sum -c
+      - run: gh release create v1.1 Qaza-Namaz-Calculator.apk Qaza-Master.apk --title "Qaza Namaz Calculator 1.1" --notes "Tap Qaza-Namaz-Calculator.apk to download."
+        env:
+          GH_TOKEN: ${{ github.token }}
